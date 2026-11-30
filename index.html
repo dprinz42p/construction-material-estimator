@@ -1,0 +1,72 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Concrete Slab, Wall Block &amp; Mortar Quantity Calculator (Metric &amp; Imperial)</title>
+<meta name="description" content="Calculate exact concrete volume, cement bags, sand, gravel, masonry blocks, and mortar needed for slabs and walls with waste allowance worldwide.">
+<style>
+:root{--primary:#b45309;--bg:#f8fafc;--card:#fff;--text:#0f172a;--muted:#475569;--border:#e2e8f0}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--text);margin:0;padding:24px 16px;line-height:1.6}
+.wrapper{max-width:900px;margin:auto}nav{display:flex;gap:10px;justify-content:center;margin-bottom:24px;flex-wrap:wrap}
+nav a{text-decoration:none;padding:8px 14px;border-radius:99px;font-size:13px;font-weight:600;border:1px solid #cbd5e1;color:#334155;background:#fff}
+nav a.active{background:var(--primary);color:#fff;border-color:var(--primary)}header{text-align:center;margin-bottom:24px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:24px}@media(max-width:720px){.grid{grid-template-columns:1fr}}
+.card{background:var(--card);padding:24px;border-radius:12px;border:1px solid var(--border);box-shadow:0 4px 12px rgba(15,23,42,.05);margin-bottom:20px}
+.field{margin-bottom:14px}label{display:block;font-weight:600;font-size:14px;margin-bottom:4px}
+input,select{width:100%;padding:9px 11px;border:1px solid #cbd5e1;border-radius:6px;font-size:14px;box-sizing:border-box;background:#fff}
+.kpi-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.kpi{background:#0f172a;color:#fff;padding:15px;border-radius:10px}.kpi.light{background:#fffbeb;color:#0f172a;border:1px solid #fde68a}
+.kpi-lbl{font-size:11px;text-transform:uppercase;color:#fcd34d;font-weight:700}.kpi.light .kpi-lbl{color:#b45309}
+.kpi-val{font-size:22px;font-weight:700;margin-top:4px}.kpi-sub{font-size:12px;color:#cbd5e1;margin-top:2px}.kpi.light .kpi-sub{color:var(--muted)}
+</style></head><body><div class="wrapper">
+<nav><a href="index.html" class="active">1. Concrete &amp; Block Estimator</a><a href="roofing-lumber.html">2. Roofing &amp; Lumber Waste</a><a href="rent-vs-buy.html">3. Rent vs. Buy Analyzer</a></nav>
+<header><h1>Concrete Slab &amp; Masonry Block Quantity Calculator</h1><p>Eliminate expensive building material waste with exact cement, aggregate, and block counts.</p></header>
+<div class="grid"><div class="card">
+<div class="field"><label>Measurement System</label><select id="unit" onchange="calcBuild()"><option value="m">Metric (Meters &amp; cm)</option><option value="ft">Imperial (Feet &amp; Inches)</option></select></div>
+<div class="field"><label id="lbl_l">Slab / Wall Length (meters)</label><input type="number" step="any" id="len" value="10" oninput="calcBuild()"></div>
+<div class="field"><label id="lbl_w">Slab Width or Wall Height (meters)</label><input type="number" step="any" id="wid" value="6" oninput="calcBuild()"></div>
+<div class="field"><label id="lbl_t">Slab Thickness (cm)</label><input type="number" step="any" id="thk" value="15" oninput="calcBuild()"></div>
+<div class="field"><label>Waste Allowance (%)</label><input type="number" id="waste" value="10" oninput="calcBuild()"></div>
+</div><div class="card">
+<h2 style="margin-top:0;font-size:18px">Slab Concrete Mix (1:2:4 Ratio)</h2>
+<div class="kpi-grid">
+<div class="kpi"><div class="kpi-lbl">Total Concrete Volume</div><div class="kpi-val" id="out_vol">9.90 m&sup3;</div><div class="kpi-sub" id="out_yd">12.95 cubic yards</div></div>
+<div class="kpi"><div class="kpi-lbl">50kg Cement Bags</div><div class="kpi-val" id="out_bags">63 Bags</div><div class="kpi-sub">Includes waste buffer</div></div>
+<div class="kpi light"><div class="kpi-lbl">Sharp Sand Needed</div><div class="kpi-val" id="out_sand">4.46 m&sup3;</div><div class="kpi-sub">~7.1 metric tons</div></div>
+<div class="kpi light"><div class="kpi-lbl">Crushed Gravel / Granite</div><div class="kpi-val" id="out_grav">8.91 m&sup3;</div><div class="kpi-sub">~13.8 metric tons</div></div>
+</div>
+<h2 style="margin:20px 0 10px;font-size:18px">If Building a Masonry Wall Instead</h2>
+<div class="kpi-grid">
+<div class="kpi light"><div class="kpi-lbl">Standard Blocks Needed</div><div class="kpi-val" id="out_blk">660 Blocks</div><div class="kpi-sub">Based on 450&times;225mm (or 16&times;8in)</div></div>
+<div class="kpi light"><div class="kpi-lbl">Mortar Cement Bags</div><div class="kpi-val" id="out_mbag">13 Bags</div><div class="kpi-sub">1:4 cement-sand mortar</div></div>
+</div></div></div></div><script>
+function calcBuild(){
+const u=document.getElementById('unit').value;
+document.getElementById('lbl_l').textContent=u==='m'?'Slab / Wall Length (meters)':'Slab / Wall Length (feet)';
+document.getElementById('lbl_w').textContent=u==='m'?'Slab Width or Wall Height (meters)':'Slab Width or Wall Height (feet)';
+document.getElementById('lbl_t').textContent=u==='m'?'Slab Thickness (cm)':'Slab Thickness (inches)';
+let l=parseFloat(document.getElementById('len').value)||0;
+let w=parseFloat(document.getElementById('wid').value)||0;
+let t=parseFloat(document.getElementById('thk').value)||0;
+const wst=1+((parseFloat(document.getElementById('waste').value)||0)/100);
+let areaM2, volM3;
+if(u==='m'){areaM2=l*w; volM3=areaM2*(t/100)*wst;}
+else{areaM2=(l*0.3048)*(w*0.3048); volM3=areaM2*(t*0.0254)*wst;}
+const areaWst=areaM2*wst;
+const dryVol=volM3*1.54;
+const cementM3=dryVol*(1/7);
+const bags=Math.ceil((cementM3*1440)/50);
+const sandM3=dryVol*(2/7);
+const gravM3=dryVol*(4/7);
+const blocks=Math.ceil(areaWst*10);
+const mBags=Math.ceil(blocks/50);
+document.getElementById('out_vol').textContent=volM3.toFixed(2)+' m\u00b3';
+document.getElementById('out_yd').textContent=(volM3*1.30795).toFixed(2)+' cubic yards';
+document.getElementById('out_bags').textContent=bags+' Bags';
+document.getElementById('out_sand').textContent=sandM3.toFixed(2)+' m\u00b3';
+document.getElementById('out_grav').textContent=gravM3.toFixed(2)+' m\u00b3';
+document.getElementById('out_blk').textContent=blocks.toLocaleString()+' Blocks';
+document.getElementById('out_mbag').textContent=mBags+' Bags';
+}
+calcBuild();
+</script></body></html>

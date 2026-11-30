@@ -1,0 +1,35 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Rent vs. Buy Home Affordability &amp; Equity Break-Even Calculator</title>
+<meta name="description" content="Compare total 10-year cost of renting vs. buying a home including mortgage interest, maintenance, property taxes, and home equity appreciation.">
+<style>
+:root{--primary:#b45309;--bg:#f8fafc;--card:#fff;--text:#0f172a;--muted:#475569;--border:#e2e8f0}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--text);margin:0;padding:24px 16px;line-height:1.6}
+.wrapper{max-width:880px;margin:auto}nav{display:flex;gap:10px;justify-content:center;margin-bottom:24px;flex-wrap:wrap}
+nav a{text-decoration:none;padding:8px 14px;border-radius:99px;font-size:13px;font-weight:600;border:1px solid #cbd5e1;color:#334155;background:#fff}
+nav a.active{background:var(--primary);color:#fff;border-color:var(--primary)}header{text-align:center;margin-bottom:24px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:24px}@media(max-width:720px){.grid{grid-template-columns:1fr}}
+.card{background:var(--card);padding:26px;border-radius:12px;border:1px solid var(--border);box-shadow:0 4px 12px rgba(15,23,42,.05)}
+.field{margin-bottom:14px}label{display:block;font-weight:600;font-size:14px;margin-bottom:4px}
+input,select{width:100%;padding:9px 11px;border:1px solid #cbd5e1;border-radius:6px;font-size:14px;box-sizing:border-box;background:#fff}
+.kpi{background:#0f172a;color:#fff;padding:18px;border-radius:10px;margin-bottom:14px}.kpi.light{background:#fffbeb;color:#0f172a;border:1px solid #fde68a}
+.kpi-lbl{font-size:11px;text-transform:uppercase;color:#fcd34d;font-weight:700}.kpi.light .kpi-lbl{color:#b45309}
+.kpi-val{font-size:24px;font-weight:700;margin-top:4px}
+</style></head><body><div class="wrapper">
+<nav><a href="index.html">1. Concrete &amp; Block Estimator</a><a href="roofing-lumber.html">2. Roofing &amp; Lumber Waste</a><a href="rent-vs-buy.html" class="active">3. Rent vs. Buy Analyzer</a></nav>
+<header><h1>Rent vs. Buy Home Affordability Calculator</h1><p>Model 10-year net housing wealth between renting and buying across global property markets.</p></header>
+<div class="grid"><div class="card">
+<div class="field"><label>Currency</label><select id="sym" onchange="calcRB()"><option value="$">$ USD</option><option value="£">£ GBP</option><option value="€">€ EUR</option><option value="A$">A$ AUD</option><option value="&#8358;">&#8358; NGN</option></select></div>
+<div class="field"><label>Home Purchase Price</label><input type="number" id="price" value="280000" oninput="calcRB()"></div>
+<div class="field"><label>Down Payment (%)</label><input type="number" id="dp" value="20" oninput="calcRB()"></div>
+<div class="field"><label>Mortgage Interest Rate (% / yr)</label><input type="number" step="any" id="rate" value="6.5" oninput="calcRB()"></div>
+<div class="field"><label>Comparable Monthly Rent</label><input type="number" id="rent" value="1850" oninput="calcRB()"></div>
+</div><div class="card">
+<div class="kpi"><div class="kpi-lbl">10-Year Financial Winner</div><div class="kpi-val" id="rb_win">Buying Saves $42,100</div></div>
+<div class="kpi light"><div class="kpi-lbl">Estimated Monthly Mortgage (P&amp;I)</div><div class="kpi-val" id="rb_mtg">$1,416 / mo</div></div>
+<div class="kpi light"><div class="kpi-lbl">10-Year Total Rent Outflow (3% annual hike)</div><div class="kpi-val" id="rb_rent10">$254,520</div></div>
+</div></div></div><script>
+function calcRB(){const s=document.getElementById('sym').value,p=parseFloat(document.getElementById('price').value)||0,dp=(parseFloat(document.getElementById('dp').value)||0)/100,r=((parseFloat(document.getElementById('rate').value)||0)/100)/12,rent=parseFloat(document.getElementById('rent').value)||0,loan=p*(1-dp),n=360,mtg=r>0?(loan*r*Math.pow(1+r,n))/(Math.pow(1+r,n)-1):(loan/n);let rent10=0;for(let y=0;y<10;y++)rent10+=rent*12*Math.pow(1.03,y);const futureHome=p*Math.pow(1.035,10);const netBuyCost=(p*dp)+(mtg*120)+(p*0.015*10)-(futureHome-(loan*0.82));const diff=rent10-netBuyCost;document.getElementById('rb_mtg').textContent=s+Math.round(mtg).toLocaleString()+' / mo';document.getElementById('rb_rent10').textContent=s+Math.round(rent10).toLocaleString();document.getElementById('rb_win').textContent=diff>=0?'Buying Wins by '+s+Math.round(diff).toLocaleString():'Renting Wins by '+s+Math.round(Math.abs(diff)).toLocaleString();}calcRB();
+</script></body></html>
